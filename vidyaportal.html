@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VidyaPortal Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;0,6..72,800;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#4a607c",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary-fixed-dim": "#e9c176",
+                        "primary-fixed-dim": "#b1c8e9",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5d4201",
+                        "on-surface-variant": "#43474d",
+                        "secondary": "#4a607c",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eeeeee",
+                        "surface": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "primary-fixed": "#d2e4ff",
+                        "on-tertiary-fixed": "#261900",
+                        "on-tertiary-container": "#a17f3b",
+                        "background": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#000000",
+                        "on-secondary-fixed-variant": "#324863",
+                        "on-secondary-fixed": "#021c36",
+                        "secondary-container": "#c5dcfd",
+                        "on-primary-fixed-variant": "#324863",
+                        "tertiary-container": "#261900",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed-dim": "#b1c8e9",
+                        "outline": "#74777e",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1a1c1c",
+                        "on-error": "#ffffff",
+                        "primary-container": "#021c36",
+                        "surface-variant": "#e2e2e2",
+                        "primary": "#000000",
+                        "tertiary-fixed": "#ffdea5",
+                        "on-primary-fixed": "#021c36",
+                        "inverse-on-surface": "#f0f1f1",
+                        "surface-dim": "#dadada",
+                        "surface-container-low": "#f3f3f3",
+                        "outline-variant": "#c4c6ce",
+                        "on-background": "#1a1c1c",
+                        "inverse-primary": "#b1c8e9",
+                        "on-primary-container": "#6f85a3",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#d2e4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#4b617d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f9;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-blend-mode: overlay;
+            opacity: 0.98;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 32px 32px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface selection:bg-tertiary-fixed-dim selection:text-on-tertiary-fixed">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-64 bg-neutral-50 dark:bg-neutral-950 flex-col py-8 px-4 z-40 border-r-0">
+<div class="mb-12">
+<h1 class="font-headline text-xl font-black text-black dark:text-white">VidyaPortal</h1>
+<p class="font-body text-[10px] uppercase tracking-widest text-neutral-400">Academic Archive</p>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-black dark:bg-white text-white dark:text-black transition-all duration-200 group scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Dashboard</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-500 hover:text-black hover:bg-neutral-200 transition-all duration-200 group scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="school">school</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Courses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-500 hover:text-black hover:bg-neutral-200 transition-all duration-200 group scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="event_available">event_available</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-500 hover:text-black hover:bg-neutral-200 transition-all duration-200 group scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="description">description</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Exams</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-500 hover:text-black hover:bg-neutral-200 transition-all duration-200 group scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="grading">grading</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Results</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-500 hover:text-black hover:bg-neutral-200 transition-all duration-200 group scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="payments">payments</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Fees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-500 hover:text-black hover:bg-neutral-200 transition-all duration-200 group scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="local_library">local_library</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Library</span>
+</a>
+</div>
+<div class="mt-auto border-t border-neutral-200 pt-6">
+<button class="w-full py-3 bg-black text-white font-label text-[10px] uppercase tracking-[0.2em] font-bold mb-4">Request Documents</button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-neutral-400 hover:text-black transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span class="font-label text-[10px] uppercase tracking-widest font-bold">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-neutral-400 hover:text-black transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="logout">logout</span>
+<span class="font-label text-[10px] uppercase tracking-widest font-bold">Logout</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="md:ml-64 min-h-screen flex flex-col pb-0">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 h-20 bg-white/85 backdrop-blur-xl z-30 flex justify-between items-center px-8 shadow-[0_32px_32px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-12">
+<div class="flex gap-8">
+<a class="text-black font-bold border-b-2 border-black font-body text-sm py-2" href="#">Dashboard</a>
+<a class="text-neutral-500 font-medium hover:text-black transition-colors duration-300 font-body text-sm py-2" href="#">Courses</a>
+<a class="text-neutral-500 font-medium hover:text-black transition-colors duration-300 font-body text-sm py-2" href="#">Library</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-neutral-400" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-neutral-100 border-none text-sm w-64 focus:ring-1 focus:ring-tertiary-fixed-dim" placeholder="Search archive..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-neutral-600 hover:text-black cursor-pointer active:opacity-70" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-neutral-600 hover:text-black cursor-pointer active:opacity-70" data-icon="settings">settings</button>
+<div class="h-10 w-10 overflow-hidden bg-neutral-200">
+<img alt="Student Profile Avatar" class="w-full h-full object-cover" data-alt="professional headshot of a young student with a scholarly look and minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQP_19ozj1oAExtNW_b26B3rEXQPVAvgGwtvTr-FH4IE6M_uLdRBW7pyKqTacygAK5QA1wzv_sMMR9qkPVoAGoK2Lz8tNiS_ticgPOrBT1Ypkr5vTVu-twC2xBYS3lJ6Ekr5czh4ALERoIIjtGQPRJXBe67esxUIHB3XN1JO0EuBP7P_76d2rsByCTYyn4LnpQ0xw6PJRi7mJqQMPSWbm0LcjG1UsIAf4WqvD9U7fAaEkV1LEMRyXUomUAkgbbIuvIucn4wcqSsNw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="mt-20 p-8 flex flex-col lg:flex-row gap-8">
+<!-- Left & Main Column -->
+<div class="flex-grow flex flex-col gap-12 lg:max-w-4xl">
+<!-- Welcome Section -->
+<section class="mt-4">
+<h2 class="font-headline text-6xl font-black text-black tracking-tighter mb-2 italic">Namaste, Rahul.</h2>
+<p class="font-body text-secondary max-w-xl text-lg leading-relaxed">
+                        Welcome back to your academic archive. You have <span class="text-tertiary-fixed-dim font-bold">2 upcoming examinations</span> this week. Your current standing remains exceptional at <span class="text-black font-bold">88% attendance</span>.
+                    </p>
+</section>
+<!-- Daily Stats Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-0">
+<div class="bg-surface-container-lowest p-8 border-r border-neutral-100">
+<span class="font-label text-[10px] uppercase tracking-widest text-neutral-400 block mb-4">Total Attendance</span>
+<div class="flex items-end gap-2">
+<span class="font-headline text-5xl font-bold">88</span>
+<span class="font-headline text-2xl text-neutral-400 mb-1">%</span>
+</div>
+<div class="mt-4 h-1 w-full bg-neutral-100">
+<div class="h-full bg-black w-[88%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 border-r border-neutral-100">
+<span class="font-label text-[10px] uppercase tracking-widest text-neutral-400 block mb-4">Active Subjects</span>
+<div class="flex items-end gap-2">
+<span class="font-headline text-5xl font-bold">06</span>
+</div>
+<p class="mt-4 text-[10px] font-label uppercase tracking-wider text-neutral-400 italic">Semester IV - Humanities</p>
+</div>
+<div class="bg-surface-container-lowest p-8">
+<span class="font-label text-[10px] uppercase tracking-widest text-neutral-400 block mb-4">Exams Remaining</span>
+<div class="flex items-end gap-2">
+<span class="font-headline text-5xl font-bold">02</span>
+</div>
+<p class="mt-4 text-[10px] font-label uppercase tracking-wider text-tertiary-fixed-dim font-bold">Next: Friday, 10 AM</p>
+</div>
+</section>
+<!-- Timetable -->
+<section>
+<div class="flex justify-between items-end mb-8 border-b border-neutral-200 pb-4">
+<h3 class="font-headline text-3xl font-bold italic tracking-tight">Today's Timetable</h3>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-neutral-400">Monday, Oct 24</span>
+</div>
+<div class="space-y-12 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-neutral-200">
+<div class="flex gap-8 relative">
+<div class="w-6 h-6 rounded-full bg-black flex-shrink-0 z-10 border-4 border-surface ring-1 ring-black/5"></div>
+<div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h4 class="font-headline text-xl font-bold">Classical Literature &amp; Poetics</h4>
+<p class="text-sm text-neutral-500 font-label">Dr. Aruna Devi • Room 402</p>
+</div>
+<div class="text-right">
+<span class="px-4 py-1.5 bg-neutral-100 text-[10px] font-bold uppercase tracking-widest">09:00 — 10:30</span>
+</div>
+</div>
+</div>
+<div class="flex gap-8 relative">
+<div class="w-6 h-6 rounded-full bg-white flex-shrink-0 z-10 border-4 border-surface ring-1 ring-neutral-300"></div>
+<div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h4 class="font-headline text-xl font-bold text-neutral-400">Archival Research Methods</h4>
+<p class="text-sm text-neutral-400 font-label italic">Prof. Samuel J. • Lecture Hall A</p>
+</div>
+<div class="text-right">
+<span class="px-4 py-1.5 bg-neutral-100/50 text-[10px] font-bold uppercase tracking-widest text-neutral-400">11:00 — 12:30</span>
+</div>
+</div>
+</div>
+<div class="flex gap-8 relative">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed-dim flex-shrink-0 z-10 border-4 border-surface ring-1 ring-tertiary-fixed-dim/20"></div>
+<div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="p-6 bg-surface-container-low border-l-4 border-tertiary-fixed-dim">
+<span class="font-label text-[10px] uppercase tracking-widest text-tertiary-fixed-dim font-bold mb-1 block">Coming Up Next</span>
+<h4 class="font-headline text-xl font-bold">Post-Colonial Discourse</h4>
+<p class="text-sm text-neutral-600 font-label">Dr. Vikram Singh • Seminar Room 3</p>
+</div>
+<div class="text-right">
+<span class="px-4 py-1.5 bg-black text-white text-[10px] font-bold uppercase tracking-widest">14:00 — 15:30</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Results Table -->
+<section>
+<div class="flex justify-between items-end mb-8 border-b border-neutral-200 pb-4">
+<h3 class="font-headline text-3xl font-bold italic tracking-tight">Recent Results</h3>
+<a class="font-label text-[10px] uppercase tracking-[0.2em] text-neutral-400 hover:text-black transition-colors underline" href="#">View Archive</a>
+</div>
+<div class="overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] uppercase tracking-[0.2em] text-neutral-400 font-bold border-b border-neutral-100">
+<th class="py-4 font-bold">Subject Code</th>
+<th class="py-4 font-bold">Academic Module</th>
+<th class="py-4 font-bold text-center">Grade</th>
+<th class="py-4 font-bold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-50">
+<tr class="group hover:bg-neutral-50/50 transition-colors">
+<td class="py-6 font-label text-xs font-bold text-neutral-500">LIT401</td>
+<td class="py-6 font-headline text-lg font-bold">The Victorian Era</td>
+<td class="py-6 text-center">
+<span class="font-headline text-xl font-bold italic">A+</span>
+</td>
+<td class="py-6 text-right">
+<span class="text-[9px] px-2 py-1 bg-green-50 text-green-700 font-bold uppercase tracking-tighter">Certified</span>
+</td>
+</tr>
+<tr class="group hover:bg-neutral-50/50 transition-colors">
+<td class="py-6 font-label text-xs font-bold text-neutral-500">ARC202</td>
+<td class="py-6 font-headline text-lg font-bold">Modern Epigraphy</td>
+<td class="py-6 text-center">
+<span class="font-headline text-xl font-bold italic">B</span>
+</td>
+<td class="py-6 text-right">
+<span class="text-[9px] px-2 py-1 bg-green-50 text-green-700 font-bold uppercase tracking-tighter">Certified</span>
+</td>
+</tr>
+<tr class="group hover:bg-neutral-50/50 transition-colors">
+<td class="py-6 font-label text-xs font-bold text-neutral-500">PHI105</td>
+<td class="py-6 font-headline text-lg font-bold">Socratic Methodologies</td>
+<td class="py-6 text-center">
+<span class="font-headline text-xl font-bold italic">A-</span>
+</td>
+<td class="py-6 text-right">
+<span class="text-[9px] px-2 py-1 bg-neutral-100 text-neutral-500 font-bold uppercase tracking-tighter">Awaiting Citation</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Side Column -->
+<aside class="w-full lg:w-80 flex flex-col gap-8">
+<!-- Fee Payment Reminder -->
+<div class="relative bg-tertiary-fixed-dim p-8 shadow-[0_24px_48px_rgba(233,193,118,0.3)] group overflow-hidden">
+<div class="absolute -right-12 -top-12 opacity-5 scale-150 rotate-12">
+<span class="material-symbols-outlined text-[120px]" data-icon="payments">payments</span>
+</div>
+<span class="font-label text-[10px] uppercase tracking-widest text-on-tertiary-fixed-variant font-bold mb-4 block">Priority Action Required</span>
+<h3 class="font-headline text-3xl font-black text-on-tertiary-fixed mb-1 italic">Pending Fees</h3>
+<p class="font-headline text-4xl font-bold text-on-tertiary-fixed tracking-tight">₹12,000</p>
+<p class="mt-4 font-body text-xs text-on-tertiary-fixed-variant leading-relaxed opacity-80">
+                        Academic Semester IV tuition and hostel repository fees are overdue by 3 days.
+                    </p>
+<button class="mt-8 w-full py-4 bg-black text-white font-label text-xs uppercase tracking-widest font-bold hover:scale-[1.02] transition-transform active:scale-95">Pay Settlement Now</button>
+</div>
+<!-- Announcements -->
+<div class="bg-surface-container-low p-8">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline text-xl font-bold italic">Announcements</h3>
+<span class="material-symbols-outlined text-neutral-400" data-icon="campaign">campaign</span>
+</div>
+<div class="space-y-8">
+<div class="group cursor-pointer">
+<span class="font-label text-[9px] uppercase tracking-widest text-tertiary-fixed-dim font-bold mb-1 block">Campus Update</span>
+<h4 class="font-headline text-base font-bold leading-tight group-hover:text-tertiary-fixed-dim transition-colors">Winter Archive Access Hours Extended</h4>
+<p class="mt-2 text-xs text-neutral-500 font-label">The Central Library will remain open until midnight starting Monday.</p>
+</div>
+<div class="group cursor-pointer">
+<span class="font-label text-[9px] uppercase tracking-widest text-neutral-400 font-bold mb-1 block">System Notice</span>
+<h4 class="font-headline text-base font-bold leading-tight group-hover:text-tertiary-fixed-dim transition-colors">Portal Maintenance: Oct 28</h4>
+<p class="mt-2 text-xs text-neutral-500 font-label">Offline document retrieval will be unavailable between 02:00 and 05:00 IST.</p>
+</div>
+<div class="group cursor-pointer">
+<span class="font-label text-[9px] uppercase tracking-widest text-neutral-400 font-bold mb-1 block">Event</span>
+<h4 class="font-headline text-base font-bold leading-tight group-hover:text-tertiary-fixed-dim transition-colors">Colloquium on Digital History</h4>
+<p class="mt-2 text-xs text-neutral-500 font-label">Guest lecture by Dr. Sarah Jenkins. Registration required.</p>
+</div>
+</div>
+<button class="mt-12 w-full py-3 bg-transparent border border-black/10 font-label text-[10px] uppercase tracking-widest font-bold hover:bg-black hover:text-white transition-all">View All Bulletins</button>
+</div>
+<!-- Image Feature Card -->
+<div class="bg-black text-white p-0 relative overflow-hidden aspect-[3/4]">
+<img alt="Old library interior" class="absolute inset-0 w-full h-full object-cover opacity-50 grayscale" data-alt="dramatic wide shot of a classic mahogany wood library with rows of ancient leather bound books and atmospheric dust motes in sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwIGzZrW6W4MVko7oBX0aH5AfL2N1b2R0R8YfgLttjvkBMlTyLDfuJ3bXDVKUHOmKz_5PY7l5JWyN7j4t7II0mHG_rCXkbrlWmuepCad4K8w6k1jLi4WJ0yZmjUixT5C0iIOKrsi-WmOaMjOpMyrYdksgb0ef8pXYCUv-zIXZBsTtKufIbMYvaDiH25GJtDUDeQfhuYWpovIJ9bpEk2jdBeggRNLM-BRskmJsMuU2C3J9_K-CRW7mVtRgzW3nAjng6M4h_Tli7X7k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 p-8">
+<div class="bg-tertiary-fixed-dim text-on-tertiary-fixed px-3 py-1 text-[9px] font-bold uppercase tracking-widest inline-block mb-4">Scholarly Highlight</div>
+<h4 class="font-headline text-2xl font-bold italic mb-4">Navigating the 18th Century Archives</h4>
+<p class="text-xs font-label text-neutral-300 leading-relaxed mb-6">A curated guide for researchers focusing on industrial revolution manuscripts.</p>
+<a class="text-tertiary-fixed-dim font-label text-[10px] uppercase tracking-[0.2em] font-bold inline-flex items-center gap-2 group" href="#">
+                            Read Article 
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-neutral-50 flex justify-between items-center px-12 py-10 border-t border-neutral-100">
+<div class="flex flex-col gap-2">
+<span class="font-headline text-lg font-black text-black">VidyaPortal</span>
+<p class="font-sans text-[10px] uppercase tracking-widest text-neutral-400">© 2024 VidyaPortal Scholarly Archive. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-sans text-[10px] uppercase tracking-widest text-neutral-400 hover:text-black transition-opacity duration-300" href="#">Institutional Privacy</a>
+<a class="font-sans text-[10px] uppercase tracking-widest text-neutral-400 hover:text-black transition-opacity duration-300" href="#">Archive Policy</a>
+<a class="font-sans text-[10px] uppercase tracking-widest text-neutral-400 hover:text-black transition-opacity duration-300 underline" href="#">Terms of Service</a>
+<a class="font-sans text-[10px] uppercase tracking-widest text-neutral-400 hover:text-black transition-opacity duration-300" href="#">Accessibility</a>
+</div>
+</footer>
+</main>
+</body></html>
